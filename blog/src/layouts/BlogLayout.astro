@@ -1,6 +1,7 @@
 ---
 import '../styles/blog.css';
-const { title, description } = Astro.props;
+const { title, description, tags = [] } = Astro.props;
+const isHome = Astro.url.pathname === '/';
 ---
 <!doctype html>
 <html lang="ko">
@@ -11,7 +12,24 @@ const { title, description } = Astro.props;
     {description && <meta name="description" content={description} />}
   </head>
   <body>
-    <header class="shell"><a class="brand" href="/">jagajang</a></header>
-    <main class="shell"><slot /></main>
+    <aside class="sidebar">
+      <a class="brand" href="/">jagajang</a>
+      <nav aria-label="주 메뉴">
+        <a href="/" aria-current={isHome ? 'page' : undefined}>홈</a>
+        <a href="https://github.com/jagajang">GitHub</a>
+      </nav>
+    </aside>
+    <div class="workspace">
+      <header class="topbar"><a href="/">홈</a><slot name="toolbar" /></header>
+      <div class="columns">
+        <main><slot /></main>
+        {tags.length > 0 && <aside class="rail">
+          <h2>태그</h2>
+          <ul class="tags">
+            {tags.map((tag: string) => <li><a href={`/?q=${encodeURIComponent(tag)}`}>{tag}</a></li>)}
+          </ul>
+        </aside>}
+      </div>
+    </div>
   </body>
 </html>

@@ -4,16 +4,44 @@ import BlogLayout from '../layouts/BlogLayout.astro';
 
 const posts = (await getCollection('posts', ({ data }) => !data.draft))
   .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
+const tags = [...new Set(posts.flatMap(({ data }) => data.tags))].sort((a, b) => a.localeCompare(b, 'ko'));
 ---
-<BlogLayout title="jagajang 블로그">
+<BlogLayout title="jagajang 블로그" tags={tags}>
+  <input slot="toolbar" id="post-search" type="search" placeholder="글 검색" aria-label="글 검색" />
   <h1>최신 글</h1>
   <ul class="posts">
     {posts.map(({ id, data }) => (
-      <li>
-        <time datetime={data.pubDate.toISOString()}>{data.pubDate.toISOString().slice(0, 10)}</time>
-        <h2><a href={`/posts/${id}/`}>{data.title}</a></h2>
-        {data.description && <p>{data.description}</p>}
+      <li data-search={[data.title, data.description, ...data.tags].join(' ').toLocaleLowerCase('ko')}>
+        <a class="post-card" href={`/posts/${id}/`}>
+          <h2>{data.title}</h2>
+          {data.description && <p>{data.description}</p>}
+          <div class="post-meta">
+            <time datetime={data.pubDate.toISOString()}>{data.pubDate.toISOString().slice(0, 10)}</time>
+            {data.tags.length > 0 && <span>{data.tags.join(' · ')}</span>}
+          </div>
+        </a>
       </li>
     ))}
   </ul>
+  <p id="empty-results" role="status" hidden={posts.length > 0}>표시할 글이 없어요.</p>
 </BlogLayout>
+
+<script>
+  const input = document.querySelector<HTMLInputElement>('#post-search');
+  const status = document.querySelector<HTMLElement>('#empty-results');
+  const posts = [...document.querySelectorAll<HTMLElement>('[data-search]')];
+
+  if (input && status) {
+    const filterPosts = () => {
+      const query = input.value.trim().toLocaleLowerCase('ko');
+      for (const post of posts) {
+        post.hidden = !(post.dataset.search ?? '').includes(query);
+      }
+      status.hidden = posts.some((post) => !post.hidden);
+    };
+
+    input.value = new URLSearchParams(location.search).get('q') ?? '';
+    input.addEventListener('input', filterPosts);
+    filterPosts();
+  }
+</script>
