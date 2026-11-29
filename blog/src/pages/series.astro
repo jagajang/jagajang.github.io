@@ -10,9 +10,9 @@ const groups = [...groupSeries(posts)].sort(([a], [b]) => a.localeCompare(b, 'ko
   <h1>시리즈</h1>
   {groups.length === 0 && <p>아직 공개된 시리즈가 없어요.</p>}
   {groups.map(([name, entries]) => (
-    <section class="series-box">
-      <h2>{name}</h2>
+    <details class="series-box">
+      <summary><h2>{name}</h2><span>{entries.length}편</span></summary>
       <ol>{entries.map(({ id, data }) => <li><a href={`/posts/${id}/`}>{data.title}</a></li>)}</ol>
-    </section>
+    </details>
   ))}
 </BlogLayout>

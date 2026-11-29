@@ -60,7 +60,11 @@ time { font-variant-numeric: tabular-nums; }
 article h1 { margin: 0.45rem 0 0.8rem; }
 .prose { margin-top: 2rem; }
 .series-box { margin-block: 1.5rem; padding: 1.25rem; border: 1px solid var(--line); border-radius: 0.85rem; }
+.series-box summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; cursor: pointer; }
+.series-box summary h2 { font-size: 1.15rem; }
+.series-box summary span { color: var(--muted); font-size: 0.9rem; }
 .series-box ol { padding-inline-start: 1.75rem; margin-bottom: 0; }
+.series-box:not([open]) ol { display: none; }
 .series-links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
 .series-links a { margin-top: 1rem; }
 .prose img { max-width: 100%; height: auto; }
