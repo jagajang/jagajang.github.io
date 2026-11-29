@@ -6,7 +6,7 @@ const posts = (await getCollection('posts', ({ data }) => !data.draft))
   .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
 const tags = [...new Set(posts.flatMap(({ data }) => data.tags))].sort((a, b) => a.localeCompare(b, 'ko'));
 ---
-<BlogLayout title="jagajang 블로그" tags={tags}>
+<BlogLayout tags={tags}>
   <input slot="toolbar" id="post-search" type="search" placeholder="글 검색" aria-label="글 검색" />
   <h1>최신 글</h1>
   <ul class="posts">

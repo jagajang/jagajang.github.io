@@ -70,7 +70,10 @@ article h1 { margin: 0.45rem 0 0.8rem; }
 @media (max-width: 48rem) {
   .sidebar { position: static; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; width: auto; padding: 0.8rem 1rem; border-right: 0; border-bottom: 1px solid var(--line); }
   .brand { margin: 0; font-size: 1.35rem; }
+  .sidebar { align-items: flex-start; flex-wrap: wrap; }
+  .intro { margin: 0.45rem 0 0; }
   nav { flex-direction: row; margin: 0; }
   nav a { padding: 0.3rem 0.5rem; }
   .workspace { margin-left: 0; }
 }
+.intro { margin: 0.75rem; color: var(--muted); font-size: 0.95rem; word-break: keep-all; }

@@ -1,5 +1,6 @@
 ---
 import '../styles/blog.css';
+const siteName = '바람 속 낙서';
 const { title, description, tags = [] } = Astro.props;
 const isHome = Astro.url.pathname === '/';
 ---
@@ -8,12 +9,21 @@ const isHome = Astro.url.pathname === '/';
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
+    <title>{title ? `${title} | ${siteName}` : siteName}</title>
     {description && <meta name="description" content={description} />}
   </head>
   <body>
     <aside class="sidebar">
-      <a class="brand" href="/">jagajang</a>
+      <div>
+        <a class="brand" href="/">{siteName}</a>
+        <p class="intro">
+          피아노도 잘 치고 싶고,<br />
+          개발도 하고 싶고,<br />
+          취미도 즐기고 싶지만<br />
+          퇴근하면 그냥 눕고 싶은,<br />
+          욕심쟁이의 블로그
+        </p>
+      </div>
       <nav aria-label="주 메뉴">
         <a href="/" aria-current={isHome ? 'page' : undefined}>홈</a>
         <a href="https://github.com/jagajang">GitHub</a>
