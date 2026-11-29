@@ -27,11 +27,14 @@ body { margin: 0; background: var(--page); color: var(--ink); font: 1rem/1.7 sys
 a { color: var(--accent); text-underline-offset: 0.2em; }
 a:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
-.sidebar { position: fixed; inset: 0 auto 0 0; width: 15rem; padding: 3.75rem 1.5rem; background: var(--sidebar); border-right: 1px solid var(--line); }
+.sidebar { position: fixed; inset: 0 auto 0 0; display: flex; flex-direction: column; width: 15rem; padding: 3.75rem 1.5rem; background: var(--sidebar); border-right: 1px solid var(--line); }
 .brand { display: inline-block; margin-inline: 0.75rem; color: var(--ink); font-size: 1.85rem; font-weight: 800; letter-spacing: -0.045em; text-decoration: none; }
 nav { display: flex; flex-direction: column; gap: 0.35rem; margin-top: 2rem; }
 nav a { padding: 0.55rem 0.75rem; border-radius: 0.55rem; color: var(--muted); font-weight: 650; text-decoration: none; }
 nav a:hover, nav [aria-current="page"] { background: var(--hover); color: var(--accent); }
+.github-link { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin: auto 0 0 0.55rem; border-radius: 0.65rem; color: var(--muted); }
+.github-link:hover { background: var(--hover); color: var(--ink); }
+.github-link svg { width: 1.45rem; height: 1.45rem; }
 
 .workspace { margin-left: 15rem; }
 .topbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4rem; padding: 0.75rem clamp(1rem, 4vw, 3.5rem); border-bottom: 1px solid var(--line); }
@@ -80,6 +83,7 @@ article h1 { margin: 0.45rem 0 0.8rem; }
 
 @media (max-width: 48rem) {
   .sidebar { position: static; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; width: auto; padding: 0.8rem 1rem; border-right: 0; border-bottom: 1px solid var(--line); }
+  .github-link { display: none; }
   .brand { margin: 0; font-size: 1.35rem; }
   .sidebar { align-items: flex-start; flex-wrap: wrap; }
   .intro { margin: 0.45rem 0 0; }
