@@ -10,6 +10,7 @@ on:
       - "!.github/workflows/ci.yml"
       - .gitignore
       - "docs/**"
+      - "blog/**"
       - README.md
       - LICENSE
   pull_request:
@@ -18,6 +19,7 @@ on:
       - "!.github/workflows/ci.yml"
       - .gitignore
       - "docs/**"
+      - "blog/**"
       - README.md
       - LICENSE
 

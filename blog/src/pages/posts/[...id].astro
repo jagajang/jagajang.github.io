@@ -1,0 +1,23 @@
+---
+import { getCollection, render } from 'astro:content';
+import BlogLayout from '../../layouts/BlogLayout.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts', ({ data }) => !data.draft);
+  return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const { title, description, pubDate, tags } = post.data;
+---
+<BlogLayout title={`${title} | jagajang`} description={description}>
+  <article>
+    <header>
+      <time datetime={pubDate.toISOString()}>{pubDate.toISOString().slice(0, 10)}</time>
+      <h1>{title}</h1>
+      {tags.length > 0 && <ul class="tags">{tags.map((tag) => <li>{tag}</li>)}</ul>}
+    </header>
+    <div class="prose"><Content /></div>
+  </article>
+</BlogLayout>

@@ -209,6 +209,7 @@ exclude:
   - "*.gem"
   - "*.gemspec"
   - docs
+  - blog
   - tools
   - README.md
   - LICENSE
