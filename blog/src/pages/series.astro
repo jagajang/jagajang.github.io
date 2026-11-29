@@ -1,0 +1,18 @@
+---
+import { getCollection } from 'astro:content';
+import BlogLayout from '../layouts/BlogLayout.astro';
+import { groupSeries } from '../lib/series';
+
+const posts = await getCollection('posts', ({ data }) => !data.draft);
+const groups = [...groupSeries(posts)].sort(([a], [b]) => a.localeCompare(b, 'ko'));
+---
+<BlogLayout title="시리즈">
+  <h1>시리즈</h1>
+  {groups.length === 0 && <p>아직 공개된 시리즈가 없어요.</p>}
+  {groups.map(([name, entries]) => (
+    <section class="series-box">
+      <h2>{name}</h2>
+      <ol>{entries.map(({ id, data }) => <li><a href={`/posts/${id}/`}>{data.title}</a></li>)}</ol>
+    </section>
+  ))}
+</BlogLayout>

@@ -2,6 +2,9 @@
 title: 블로그를 시작합니다
 description: Markdown 파일로 글을 관리하는 블로그입니다.
 pubDate: 2026-11-29
+series:
+  name: 블로그 만들기
+  order: 1
 tags:
   - 블로그
 ---

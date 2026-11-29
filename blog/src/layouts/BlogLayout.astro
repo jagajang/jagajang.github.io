@@ -1,7 +1,7 @@
 ---
 import '../styles/blog.css';
 const siteName = '바람 속 낙서';
-const { title, description, tags = [] } = Astro.props;
+const { title, description } = Astro.props;
 const isHome = Astro.url.pathname === '/';
 ---
 <!doctype html>
@@ -26,6 +26,7 @@ const isHome = Astro.url.pathname === '/';
       </div>
       <nav aria-label="주 메뉴">
         <a href="/" aria-current={isHome ? 'page' : undefined}>홈</a>
+        <a href="/series/" aria-current={Astro.url.pathname === '/series/' ? 'page' : undefined}>시리즈</a>
         <a href="https://github.com/jagajang">GitHub</a>
       </nav>
     </aside>
@@ -33,12 +34,7 @@ const isHome = Astro.url.pathname === '/';
       <header class="topbar"><a href="/">홈</a><slot name="toolbar" /></header>
       <div class="columns">
         <main><slot /></main>
-        {tags.length > 0 && <aside class="rail">
-          <h2>태그</h2>
-          <ul class="tags">
-            {tags.map((tag: string) => <li><a href={`/?q=${encodeURIComponent(tag)}`}>{tag}</a></li>)}
-          </ul>
-        </aside>}
+        <slot name="rail" />
       </div>
     </div>
   </body>

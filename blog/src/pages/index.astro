@@ -1,12 +1,19 @@
 ---
 import { getCollection } from 'astro:content';
 import BlogLayout from '../layouts/BlogLayout.astro';
+import { groupSeries } from '../lib/series';
 
 const posts = (await getCollection('posts', ({ data }) => !data.draft))
   .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
-const tags = [...new Set(posts.flatMap(({ data }) => data.tags))].sort((a, b) => a.localeCompare(b, 'ko'));
+const series = [...groupSeries(posts)];
 ---
-<BlogLayout tags={tags}>
+<BlogLayout>
+  {series.length > 0 && <aside slot="rail" class="rail">
+    <h2><a href="/series/">시리즈</a></h2>
+    <ul class="tags">{series.map(([name, entries]) =>
+      <li><a href={`/posts/${entries[0].id}/`}>{name} · {entries.length}편</a></li>
+    )}</ul>
+  </aside>}
   <input slot="toolbar" id="post-search" type="search" placeholder="글 검색" aria-label="글 검색" />
   <h1>최신 글</h1>
   <ul class="posts">
