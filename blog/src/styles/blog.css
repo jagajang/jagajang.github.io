@@ -64,6 +64,9 @@ article h1 { margin: 0.45rem 0 0.8rem; }
 .series-box summary h2 { font-size: 1.15rem; }
 .series-box summary span { color: var(--muted); font-size: 0.9rem; }
 .series-box ol { padding-inline-start: 1.75rem; margin-bottom: 0; }
+.series-entry { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+.series-entry time { flex: 0 0 auto; color: var(--muted); font-size: 0.875rem; }
+.series-entry > a, .series-entry > strong { min-width: 0; }
 .series-box:not([open]) ol { display: none; }
 .series-links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
 .series-links a { margin-top: 1rem; }

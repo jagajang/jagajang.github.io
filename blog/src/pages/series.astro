@@ -12,7 +12,10 @@ const groups = [...groupSeries(posts)].sort(([a], [b]) => a.localeCompare(b, 'ko
   {groups.map(([name, entries]) => (
     <details class="series-box">
       <summary><h2>{name}</h2><span>{entries.length}편</span></summary>
-      <ol>{entries.map(({ id, data }) => <li><a href={`/posts/${id}/`}>{data.title}</a></li>)}</ol>
+      <ol>{entries.map(({ id, data }) => <li class="series-entry">
+        <a href={`/posts/${id}/`}>{data.title}</a>
+        <time datetime={data.pubDate.toISOString()}>{data.pubDate.toISOString().slice(0, 10)}</time>
+      </li>)}</ol>
     </details>
   ))}
 </BlogLayout>

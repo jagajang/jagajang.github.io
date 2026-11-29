@@ -30,9 +30,10 @@ const { title, description, pubDate, tags } = post.data;
     {post.data.series && <section class="series-box">
       <h2>{post.data.series.name}</h2>
       <p>시리즈 {index + 1} / {entries.length}편</p>
-      <ol>{entries.map((entry) => <li>
+      <ol>{entries.map((entry) => <li class="series-entry">
         {entry.id === post.id ? <strong aria-current="page">{entry.data.title}</strong> :
           <a href={`/posts/${entry.id}/`}>{entry.data.title}</a>}
+        <time datetime={entry.data.pubDate.toISOString()}>{entry.data.pubDate.toISOString().slice(0, 10)}</time>
       </li>)}</ol>
       <div class="series-links">
         {previous && <a rel="prev" href={`/posts/${previous.id}/`}>이전 글 · {previous.data.title}</a>}
