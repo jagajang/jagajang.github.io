@@ -23,7 +23,7 @@
   }
 }
 
-body { margin: 0; background: var(--page); color: var(--ink); font: 1rem/1.7 system-ui, sans-serif; overflow-wrap: anywhere; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 1rem/1.7 "Nanum Gothic", sans-serif; overflow-wrap: anywhere; }
 a { color: var(--accent); text-underline-offset: 0.2em; }
 a:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
